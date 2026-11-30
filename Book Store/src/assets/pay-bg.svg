@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1286 836" preserveAspectRatio="xMidYMid slice">
+  <rect width="1286" height="836" fill="#1f3a68"/>
+
+  <!-- soft background shapes -->
+  <circle cx="30" cy="40" r="190" fill="#274a7c"/>
+  <ellipse cx="1230" cy="20" rx="110" ry="75" fill="#c4693a"/>
+  <path d="M1286 690 Q1228 684 1196 750 L1200 836 L1286 836 Z" fill="#2f5f94"/>
+
+  <!-- squiggles -->
+  <path d="M60 112 Q130 70 192 40" fill="none" stroke="#c19a4a" stroke-width="5" stroke-linecap="round"/>
+  <path d="M110 487 C150 452 225 462 252 510 S300 525 308 506" fill="none" stroke="#c19a4a" stroke-width="6" stroke-linecap="round"/>
+  <path d="M70 603 C95 568 150 598 184 600" fill="none" stroke="#2f6fa3" stroke-width="5" stroke-linecap="round"/>
+  <path d="M905 362 C975 340 1010 385 1000 440 S1050 525 1152 551" fill="none" stroke="#c19a4a" stroke-width="6" stroke-linecap="round"/>
+
+  <!-- orange book, top left -->
+  <g transform="rotate(-28 340 230)">
+    <rect x="198" y="150" width="310" height="205" rx="16" fill="#e3cfa0"/>
+    <rect x="190" y="118" width="310" height="205" rx="16" fill="#b9733b"/>
+    <rect x="190" y="118" width="44" height="205" rx="16" fill="#a4482c"/>
+    <rect x="285" y="160" width="118" height="84" fill="#a8452e"/>
+  </g>
+
+  <!-- blue book, top right -->
+  <rect x="828" y="-60" width="184" height="290" rx="26" fill="#3d6f9c"/>
+  <rect x="852" y="-60" width="10" height="276" fill="#2f5f8c"/>
+
+  <!-- confetti -->
+  <rect x="-14" y="-14" width="28" height="28" transform="translate(677 101) rotate(45)" fill="#c9a24a"/>
+  <rect x="-14" y="-14" width="28" height="28" transform="translate(594 262) rotate(45)" fill="#c9a24a"/>
+  <rect x="-12" y="-12" width="24" height="24" transform="translate(1133 207) rotate(10)" fill="#b5502f"/>
+  <rect x="-12" y="-12" width="24" height="24" transform="translate(1175 377) rotate(45)" fill="#c9a24a"/>
+  <rect x="-14" y="-14" width="28" height="28" transform="translate(84 330) rotate(12)" fill="#b5502f"/>
+  <rect x="-14" y="-14" width="28" height="28" transform="translate(783 580) rotate(45)" fill="#c9a24a"/>
+  <rect x="-14" y="-14" width="28" height="28" transform="translate(624 572)" fill="#c4693a"/>
+  <circle cx="1064" cy="330" r="21" fill="#c4693a"/>
+
+  <!-- bottom-left stack -->
+  <g transform="rotate(-9 360 720)">
+    <rect x="178" y="742" width="372" height="96" rx="14" fill="#e3cfa0"/>
+    <rect x="170" y="728" width="372" height="90" rx="14" fill="#d0a43a"/>
+    <rect x="198" y="640" width="330" height="92" rx="14" fill="#e3cfa0"/>
+    <rect x="190" y="624" width="330" height="92" rx="14" fill="#3a74a8"/>
+    <rect x="190" y="624" width="40" height="92" rx="14" fill="#2f628f"/>
+  </g>
+
+  <!-- open book, bottom right -->
+  <path d="M668 772 L704 836 L770 836 L694 760 Z" fill="#b5502f"/>
+  <path d="M690 772 L930 702 Q990 690 1000 640 L1126 758 Q1132 800 1090 836 L704 836 Z" fill="#dccfa7"/>
+  <path d="M690 772 L875 712 L936 836 L704 836 Z" fill="#c8b98e"/>
+</svg>

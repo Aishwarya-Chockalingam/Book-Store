@@ -1,121 +1,164 @@
-import { useState } from 'react'
-import heroImg from './assets/hero.png'
-import reactLogo from './assets/react.svg'
-import viteLogo from './assets/vite.svg'
+import { useEffect, useState } from 'react'
+import { api } from './api.js'
+import bookImg from './assets/book.svg'
+import BookDetail from './BookDetail.jsx'
+import Cart from './Cart.jsx'
+import Login from './Login.jsx'
+import Orders from './Orders.jsx'
+import Payment from './Payment.jsx'
+import Store from './Store.jsx'
 import './App.css'
 
 function App() {
-  const [count, setCount] = useState(0)
+  const [page, setPage] = useState('home')
+  const [user, setUser] = useState(null)
+  const [bookId, setBookId] = useState(null)
+  const [cart, setCart] = useState([])
+  const [wishlist, setWishlist] = useState([])
+  const [quantities, setQuantities] = useState({})
+  const [savedAddress, setSavedAddress] = useState(null)
+  const [checkout, setCheckout] = useState(null)
+
+  // Restore the session (HttpOnly cookie) after a page refresh.
+  useEffect(() => {
+    let cancelled = false
+    api('GET', '/me').then((res) => {
+      if (cancelled || !res.ok || !res.data?.user) return
+      setUser(res.data.user)
+      setSavedAddress(res.data.address)
+    })
+    return () => {
+      cancelled = true
+    }
+  }, [])
+
+  const toggle = (setter) => (id) =>
+    setter((list) => (list.includes(id) ? list.filter((x) => x !== id) : [...list, id]))
+
+  const setQuantity = (id, qty) => setQuantities((q) => ({ ...q, [id]: qty }))
+
+  const removeFromCart = (id) => {
+    setCart((list) => list.filter((x) => x !== id))
+    setQuantities(({ [id]: _removed, ...rest }) => rest)
+  }
+
+  const placeOrder = (address) => {
+    setSavedAddress(address)
+    setCart([])
+    setQuantities({})
+  }
+
+  const authenticated = (data) => {
+    setUser(data.user)
+    setSavedAddress(data.address ?? null)
+    setPage('store')
+  }
+
+  const logout = () => {
+    api('POST', '/logout')
+    setUser(null)
+    setCart([])
+    setWishlist([])
+    setQuantities({})
+    setSavedAddress(null)
+    setCheckout(null)
+    setBookId(null)
+    setPage('home')
+  }
+
+  const openBook = (id) => {
+    setBookId(id)
+    setPage('book')
+    window.scrollTo(0, 0)
+  }
+
+  const nav = {
+    onHome: () => setPage('store'),
+    onCart: () => setPage('cart'),
+    onOrders: () => setPage('orders'),
+    onLogout: logout,
+  }
+
+  if (page === 'orders') {
+    return <Orders user={user} cartCount={cart.length} onLogin={() => setPage('login')} {...nav} />
+  }
+
+  if (page === 'payment' && checkout) {
+    return (
+      <Payment
+        checkout={checkout}
+        user={user}
+        cartCount={cart.length}
+        onComplete={placeOrder}
+        {...nav}
+      />
+    )
+  }
+
+  if (page === 'cart') {
+    return (
+      <Cart
+        cart={cart}
+        quantities={quantities}
+        savedAddress={savedAddress}
+        bookId={bookId}
+        onQuantity={setQuantity}
+        onRemove={removeFromCart}
+        onCheckout={(details) => {
+          setCheckout(details)
+          setPage('payment')
+        }}
+        onOpenBook={openBook}
+        {...nav}
+      />
+    )
+  }
+
+  if (page === 'book') {
+    return (
+      <BookDetail
+        key={bookId}
+        bookId={bookId}
+        user={user}
+        cart={cart}
+        wishlist={wishlist}
+        onToggleCart={toggle(setCart)}
+        onToggleWishlist={toggle(setWishlist)}
+        onOpenBook={openBook}
+        {...nav}
+      />
+    )
+  }
+
+  if (page === 'store') {
+    return <Store cartCount={cart.length} onOpenBook={openBook} {...nav} />
+  }
+
+  if (page === 'login') {
+    return <Login onBack={() => setPage('home')} onSuccess={authenticated} />
+  }
 
   return (
-    <>
-      <section id="center">
-        <div className="hero">
-          <img src={heroImg} className="base" width="170" height="179" alt="" />
-          <img src={reactLogo} className="framework" alt="React logo" />
-          <img src={viteLogo} className="vite" alt="Vite logo" />
-        </div>
-        <div>
-          <h1>Get started</h1>
-          <p>
-            Edit <code>src/App.jsx</code> and save to test <code>HMR</code>
-          </p>
-        </div>
+    <main className="welcome">
+      <h1 className="welcome-title">Welcome to Bookstore</h1>
+      <div className="welcome-buttons">
         <button
           type="button"
-          className="counter"
-          onClick={() => setCount((count) => count + 1)}
+          className="welcome-button"
+          onClick={() => setPage(user ? 'store' : 'login')}
         >
-          Count is {count}
+          Registered User
         </button>
-      </section>
-
-      <div className="ticks"></div>
-
-      <section id="next-steps">
-        <div id="docs">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#documentation-icon"></use>
-          </svg>
-          <h2>Documentation</h2>
-          <p>Your questions, answered</p>
-          <ul>
-            <li>
-              <a href="https://vite.dev/" target="_blank">
-                <img className="logo" src={viteLogo} alt="" />
-                Explore Vite
-              </a>
-            </li>
-            <li>
-              <a href="https://react.dev/" target="_blank">
-                <img className="button-icon" src={reactLogo} alt="" />
-                Learn more
-              </a>
-            </li>
-          </ul>
-        </div>
-        <div id="social">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#social-icon"></use>
-          </svg>
-          <h2>Connect with us</h2>
-          <p>Join the Vite community</p>
-          <ul>
-            <li>
-              <a href="https://github.com/vitejs/vite" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#github-icon"></use>
-                </svg>
-                GitHub
-              </a>
-            </li>
-            <li>
-              <a href="https://chat.vite.dev/" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#discord-icon"></use>
-                </svg>
-                Discord
-              </a>
-            </li>
-            <li>
-              <a href="https://x.com/vite_js" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#x-icon"></use>
-                </svg>
-                X.com
-              </a>
-            </li>
-            <li>
-              <a href="https://bsky.app/profile/vite.dev" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#bluesky-icon"></use>
-                </svg>
-                Bluesky
-              </a>
-            </li>
-          </ul>
-        </div>
-      </section>
-
-      <div className="ticks"></div>
-      <section id="spacer"></section>
-    </>
+        <button
+          type="button"
+          className="welcome-button"
+          onClick={() => setPage('store')}
+        >
+          Guest User
+        </button>
+      </div>
+      <img src={bookImg} className="welcome-book" width="64" height="64" alt="Open book" />
+    </main>
   )
 }
 
